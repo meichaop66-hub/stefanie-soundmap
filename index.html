@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>一路听下去 · 孙燕姿音乐地图</title>
+<meta name="description" content="跟着声音走一遍孙燕姿的音乐人生。第一章：出发——那个突然被听见的女孩。">
+<style>
+:root{
+  --paper:#f4f0e7;
+  --card:#fbf9f3;
+  --ink:#2b2721;
+  --ink2:#5f584c;
+  --ink3:#928a7a;
+  --line:rgba(43,39,33,.14);
+  --line2:rgba(43,39,33,.08);
+  --red:#a8402f;
+  --gold:#ab854a;
+  --ok:#4d6a53;
+  --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+  --serif:"Songti SC","Noto Serif SC","Source Han Serif SC","Source Han Serif","STSong","SimSun",serif;
+  --maxw:720px;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:17px;line-height:1.9;
+  letter-spacing:.012em;-webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block;height:auto}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+p{margin:0 0 1.05em}
+a{color:inherit}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px 72px}
+
+/* ---------- top bar ---------- */
+.bar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:12px;
+  padding:13px 18px;background:rgba(244,240,231,.95);border-bottom:1px solid var(--line2);
+  backdrop-filter:saturate(1.1) blur(8px);-webkit-backdrop-filter:saturate(1.1) blur(8px);position:sticky}
+.bar-btn{font-family:var(--sans);font-size:12px;letter-spacing:.14em;color:var(--ink3);
+  transition:color .2s;padding:2px 0;flex:none}
+.bar-btn:hover{color:var(--red)}
+.bar-title{flex:1;text-align:center;font-size:13.5px;letter-spacing:.2em;color:var(--ink2);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-prog{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:var(--red);
+  transition:width .55s cubic-bezier(.4,0,.2,1)}
+.bar{position:relative}
+
+/* ---------- screens ---------- */
+.screen{display:none}
+.screen.is-on{display:block;animation:fadeUp .5s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ---------- map ---------- */
+.map-head{padding:46px 0 30px;text-align:center}
+.eyebrow{font-family:var(--sans);font-size:11px;letter-spacing:.34em;color:var(--gold);
+  text-transform:uppercase;margin:0 0 14px}
+.map-title{font-size:clamp(32px,8.6vw,44px);font-weight:500;letter-spacing:.1em;
+  margin:0 0 18px;line-height:1.35}
+.map-sub{color:var(--ink3);font-size:14.5px;line-height:2.05;margin:0}
+.map-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.map-item{border-bottom:1px solid var(--line2)}
+.map-card{display:flex;align-items:center;gap:16px;width:100%;text-align:left;
+  padding:15px 6px;transition:background .25s}
+button.map-card:hover{background:rgba(43,39,33,.035)}
+.map-thumb{width:78px;height:78px;object-fit:cover;flex:none;border:1px solid var(--line2)}
+.map-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.map-no{font-family:var(--sans);font-size:10.5px;letter-spacing:.2em;color:var(--gold)}
+.map-name{font-size:19px;font-weight:500;letter-spacing:.12em}
+.map-line{font-size:13.5px;color:var(--ink2);line-height:1.65}
+.map-tonal{font-family:var(--sans);font-size:11px;letter-spacing:.1em;color:var(--ink3);padding-top:3px}
+.map-state{font-family:var(--sans);font-size:11px;letter-spacing:.1em;color:var(--red);
+  flex:none;padding:4px 10px;border:1px solid currentColor;white-space:nowrap}
+.is-locked .map-thumb{filter:grayscale(1) brightness(1.06);opacity:.5}
+.is-locked .map-name,.is-locked .map-line{color:var(--ink3)}
+.is-locked .map-state{color:var(--ink3);border-color:rgba(43,39,33,.18)}
+.map-foot{margin:30px 0 0;font-size:12.5px;color:var(--ink3);line-height:2;text-align:center}
+
+/* ---------- chapter stages ---------- */
+.stage{display:none}
+.stage.is-on{display:block;animation:fadeUp .45s ease both}
+
+.cover{padding-top:28px;text-align:center}
+.cover-fig{margin:0 0 30px;border:1px solid var(--line);overflow:hidden}
+.cover-title{font-size:clamp(40px,11vw,54px);font-weight:500;letter-spacing:.16em;margin:0 0 12px;line-height:1.25}
+.cover-sub{font-size:15.5px;color:var(--ink2);margin:0 0 8px;letter-spacing:.04em}
+.cover-meta{font-family:var(--sans);font-size:11.5px;letter-spacing:.22em;color:var(--gold);margin:0 0 34px}
+
+.btn{display:inline-block;padding:13px 34px;border:1px solid var(--ink);background:transparent;
+  font-family:var(--sans);font-size:12.5px;letter-spacing:.2em;
+  transition:background .25s,color .25s;margin:0}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn--red{border-color:var(--red);color:var(--red)}
+.btn--red:hover{background:var(--red);color:#fdf8f0}
+.btn[disabled]{opacity:.35;pointer-events:none}
+
+.prose{padding-top:30px}
+.prose p{font-size:17px;line-height:2.15;margin:0 0 1.25em;text-align:justify;text-justify:inter-ideograph}
+.prose p:first-child::first-letter{font-size:2.6em;line-height:1;float:left;padding:.08em .12em 0 0;color:var(--red)}
+.lead{border-left:2px solid var(--gold);padding:2px 0 2px 18px;margin:0 0 30px!important;
+  color:var(--ink2);font-size:15.5px!important;line-height:1.95!important;text-align:left!important}
+.lead::first-letter{font-size:1em!important;float:none!important;padding:0!important;color:inherit!important}
+
+.navrow{display:flex;justify-content:center;gap:14px;padding:26px 0 8px;flex-wrap:wrap}
+
+/* ---------- explore ---------- */
+.scene{position:relative;margin:0 0 20px;border:1px solid var(--line);overflow:hidden;line-height:0}
+.dot{position:absolute;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;
+  border:1px solid var(--red);background:rgba(251,249,243,.93);color:var(--red);
+  font-family:var(--sans);font-size:14px;display:flex;align-items:center;justify-content:center;
+  transition:transform .2s,background .2s,color .2s;line-height:1;padding:0}
+.dot::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:1px solid var(--red);
+  opacity:.3;animation:pulse 2.6s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.82);opacity:.55}70%{transform:scale(1.28);opacity:0}100%{opacity:0}}
+.dot:hover{transform:translate(-50%,-50%) scale(1.1)}
+.dot.is-done{background:var(--red);color:#fdf8f0;border-color:var(--red)}
+.dot.is-done::after{display:none}
+.dot:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+.legend{list-style:none;margin:0 0 20px;padding:0;display:grid;
+  grid-template-columns:1fr 1fr;gap:2px 20px}
+.legend li{display:flex;gap:9px;align-items:baseline;font-size:14px;color:var(--ink3);
+  border-bottom:1px solid var(--line2);padding:7px 0;transition:color .25s}
+.legend li b{font-family:var(--sans);font-size:12px;color:var(--gold);font-weight:400;flex:none}
+.legend li.is-on{color:var(--ink)}
+.legend li.is-on b{color:var(--red)}
+
+.note{background:var(--card);border:1px solid var(--line);padding:18px 20px;margin:0 0 22px;
+  animation:fadeUp .4s ease both}
+.note h4{margin:0 0 8px;font-size:15px;font-weight:500;letter-spacing:.08em}
+.note h4 span{font-family:var(--sans);font-size:11px;color:var(--gold);letter-spacing:.14em;margin-left:8px}
+.note p{margin:0;font-size:15.5px;line-height:1.95;color:var(--ink2)}
+.note .hint{font-family:var(--sans);font-size:12.5px;color:var(--ink3);margin-top:12px;letter-spacing:.02em}
+
+.hintline{font-family:var(--sans);font-size:12.5px;color:var(--ink3);letter-spacing:.06em;
+  margin:0 0 18px;text-align:center}
+
+/* ---------- puzzle ---------- */
+.q{font-size:19.5px;line-height:1.85;margin:0 0 24px;letter-spacing:.02em}
+.opts{display:grid;gap:10px;margin:0 0 20px}
+.opt{display:flex;gap:14px;align-items:flex-start;text-align:left;padding:15px 18px;
+  border:1px solid var(--line);background:var(--card);font-size:16px;line-height:1.75;
+  transition:border-color .2s,background .2s,transform .2s}
+.opt:hover{border-color:var(--ink3);transform:translateX(2px)}
+.opt .k{font-family:var(--sans);font-size:11px;color:var(--gold);letter-spacing:.12em;
+  padding-top:.45em;flex:none}
+.opt.is-right{border-color:var(--ok);background:rgba(77,106,83,.08)}
+.opt.is-right .k{color:var(--ok)}
+.opt.is-wrong{border-color:var(--red);background:rgba(168,64,47,.07);animation:shake .42s}
+.opt.is-wrong .k{color:var(--red)}
+.opt[disabled]{cursor:default;pointer-events:none}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}
+  40%{transform:translateX(5px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+
+.fb{border-left:2px solid var(--gold);padding:2px 0 2px 16px;margin:0 0 22px;font-size:15.5px;
+  color:var(--ink2);line-height:1.95;animation:fadeUp .35s ease both}
+.fb.is-ok{border-color:var(--ok)}
+.fb.is-no{border-color:var(--red)}
+
+.poem{font-size:17.5px;line-height:2.25;color:var(--ink2);letter-spacing:.06em;
+  border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);
+  padding:22px 0;margin:0 0 26px;text-align:center}
+.poem span{display:block}
+
+/* ---------- lyric / reveal ---------- */
+.lyric{margin:36px 0;padding:30px 24px;background:var(--card);border:1px solid var(--line);text-align:center}
+.lyric p{font-size:19px;line-height:2.05;margin:0 0 16px;letter-spacing:.05em}
+.lyric cite{font-family:var(--sans);font-style:normal;font-size:12.5px;letter-spacing:.18em;color:var(--gold)}
+.lyric small{display:block;margin-top:14px;font-family:var(--sans);font-size:11px;
+  letter-spacing:.1em;color:var(--ink3)}
+
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:1px;
+  background:var(--line2);border:1px solid var(--line2);margin:0 0 32px}
+.facts div{background:var(--paper);padding:15px 10px;text-align:center}
+.facts b{display:block;font-size:15px;letter-spacing:.05em;margin-bottom:3px;font-weight:500}
+.facts span{font-family:var(--sans);font-size:10.5px;letter-spacing:.1em;color:var(--ink3)}
+
+.listen{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:center;margin:0 0 38px}
+.listen a{font-family:var(--sans);font-size:12.5px;letter-spacing:.1em;color:var(--ink2);
+  border-bottom:1px solid var(--line);padding:4px 1px;text-decoration:none;transition:color .2s,border-color .2s}
+.listen a:hover{color:var(--red);border-color:var(--red)}
+
+.done{padding:38px 0 10px;text-align:center}
+.done h3{font-size:26px;font-weight:500;letter-spacing:.14em;margin:0 0 16px}
+.done p{font-size:15.5px;color:var(--ink2);line-height:2.05}
+.done .next{border:1px solid var(--line);background:var(--card);padding:20px 22px;margin:26px 0 30px;text-align:left}
+.done .next strong{display:block;font-size:15px;letter-spacing:.1em;margin-bottom:6px}
+.done .next span{font-family:var(--sans);font-size:12.5px;color:var(--ink3);letter-spacing:.04em}
+
+.rule-end{width:46px;height:1px;background:var(--gold);margin:34px auto}
+.sitenote{font-family:var(--sans);font-size:11.5px;line-height:2;color:var(--ink3);text-align:center;
+  margin:28px 0 0;letter-spacing:.02em}
+
+@media (max-width:560px){
+  body{font-size:16.5px}
+  .wrap{padding:0 18px 64px}
+  .legend{grid-template-columns:1fr}
+  .map-thumb{width:66px;height:66px}
+  .map-card{gap:13px}
+  .map-name{font-size:17.5px}
+  .dot{width:32px;height:32px;font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <button class="bar-btn" id="btnBack" hidden>← 章节</button>
+  <div class="bar-title" id="barTitle">一路听下去</div>
+  <button class="bar-btn" id="btnReset">重置</button>
+  <div class="bar-prog" id="barProg"></div>
+</header>
+
+<!-- ============ 章节地图 ============ -->
+<section class="screen is-on" id="scrMap">
+  <div class="wrap">
+    <div class="map-head">
+      <p class="eyebrow">孙燕姿 · 音乐地图</p>
+      <h1 class="map-title">一路听下去</h1>
+      <p class="map-sub">跟着声音，走一遍她的人生。<br>每一章是一个时期，一种调性。</p>
+    </div>
+
+    <ol class="map-list">
+      <li class="map-item">
+        <button class="map-card" id="card1">
+          <img class="map-thumb" src="images/ch1.webp" alt="琴房，雨天的下午" width="1200" height="896" loading="eager">
+          <span class="map-body">
+            <span class="map-no">第一章</span>
+            <strong class="map-name">出发</strong>
+            <span class="map-line">那个突然被听见的女孩</span>
+            <span class="map-tonal">民谣 / 钢琴</span>
+          </span>
+          <span class="map-state" id="state1">可进入</span>
+        </button>
+      </li>
+      <li class="map-item is-locked">
+        <div class="map-card">
+          <img class="map-thumb" src="images/ch2.webp" alt="" width="1200" height="896" loading="lazy">
+          <span class="map-body">
+            <span class="map-no">第二章</span>
+            <strong class="map-name">奔跑</strong>
+            <span class="map-line">密集发片、被推着往前</span>
+            <span class="map-tonal">快歌 / 电子</span>
+          </span>
+          <span class="map-state">未开放</span>
+        </div>
+      </li>
+      <li class="map-item is-locked">
+        <div class="map-card">
+          <img class="map-thumb" src="images/ch3.webp" alt="" width="1200" height="896" loading="lazy">
+          <span class="map-body">
+            <span class="map-no">第三章</span>
+            <strong class="map-name">转弯</strong>
+            <span class="map-line">风格变了，人也变了</span>
+            <span class="map-tonal">摇滚 / 弦乐</span>
+          </span>
+          <span class="map-state">未开放</span>
+        </div>
+      </li>
+      <li class="map-item is-locked">
+        <div class="map-card">
+          <img class="map-thumb" src="images/ch4.webp" alt="" width="1200" height="896" loading="lazy">
+          <span class="map-body">
+            <span class="map-no">第四章</span>
+            <strong class="map-name">停一下</strong>
+            <span class="map-line">离开、回来、再离开</span>
+            <span class="map-tonal">极简 / 人声</span>
+          </span>
+          <span class="map-state">未开放</span>
+        </div>
+      </li>
+      <li class="map-item is-locked">
+        <div class="map-card">
+          <img class="map-thumb" src="images/ch5.webp" alt="" width="1200" height="896" loading="lazy">
+          <span class="map-body">
+            <span class="map-no">第五章</span>
+            <strong class="map-name">现在</strong>
+            <span class="map-line">她怎么唱，你怎么听</span>
+            <span class="map-tonal">混合 / 现场</span>
+          </span>
+          <span class="map-state">未开放</span>
+        </div>
+      </li>
+    </ol>
+
+    <p class="map-foot">本站为音乐主题的探索游戏。歌词只作线索与题眼，每首最多引一句并标注歌名；<br>不提供音频与 MV 播放，听歌请前往官方平台。</p>
+  </div>
+</section>
+
+<!-- ============ 第一章 ============ -->
+<section class="screen" id="scrChapter">
+  <div class="wrap">
+
+    <!-- 封面 -->
+    <div class="stage" data-stage="cover">
+      <div class="cover">
+        <figure class="cover-fig"><img src="images/ch1.webp" alt="新加坡的一间小琴房，窗外下着雨，桌上有一台老式卡带机" width="1200" height="896"></figure>
+        <p class="eyebrow">第一章</p>
+        <h2 class="cover-title">出发</h2>
+        <p class="cover-sub">那个突然被听见的女孩</p>
+        <p class="cover-meta">1998 — 2000 · 民谣 / 钢琴</p>
+        <button class="btn btn--red" data-go="story">开始这一章</button>
+      </div>
+    </div>
+
+    <!-- 叙事 -->
+    <div class="stage" data-stage="story">
+      <div class="prose">
+        <p class="lead">这一章讲的是「被听见」之前和之后的那两年。没有传奇，只有一间琴房、一场雨，和一句很家常的话。</p>
+        <p>1998 年的新加坡，雨季拖得很长。李伟菘音乐学校的走廊尽头有一间小琴房，隔音不好，琴声会漏出来一点。</p>
+        <p>那天有人从台北过来，本来是为了别人的录音。临走前，老师让几个学生唱一段——不是正式试音，更像是随口一句「你唱给她听听」。</p>
+        <p>她唱的时候，房间里安静下来。不是那种礼貌的安静，是有人忘了要看时间。当场就有人说：签她。</p>
+        <p>签约的话说出口了，却被一个人按住了。她的父亲只有一句意思：要唱歌，先把大学念完。唱片公司于是真的等了两年。</p>
+        <p>两年后的 2000 年 6 月 9 日，第一张专辑发行。封面上没有精心设计的造型，只有一个人，和她的名字。</p>
+        <p>主打歌的前奏不是和弦，是一首闽南语童谣——小时候外婆哄她睡时哼过的那个调子。它被放进一首讲长大的歌里，于是听起来不像在表演，像在讲一件真事。</p>
+        <p>那一年，台湾卖得最好的一张专辑，是一个新人的第一张。</p>
+      </div>
+      <div class="navrow"><button class="btn" data-go="explore">进那间琴房</button></div>
+    </div>
+
+    <!-- 探索 -->
+    <div class="stage" data-stage="explore">
+      <p class="hintline">那天的房间里，有五样东西。点开它们——五样都看过了，才拼得出那个下午。</p>
+      <div class="scene" id="scene">
+        <img src="images/ch1.webp" alt="琴房场景：窗、录音机、琴键、一封信、一张便签" width="1200" height="896">
+      </div>
+      <ul class="legend" id="legend"></ul>
+      <div id="noteBox"></div>
+      <div class="navrow">
+        <button class="btn" id="btnToP1" disabled>都看过了 · 继续</button>
+      </div>
+    </div>
+
+    <!-- 谜题一 -->
+    <div class="stage" data-stage="puzzle1">
+      <p class="eyebrow">谜题 · 第一关</p>
+      <h3 class="q">那场试唱之后，公司并没有立刻把她带走。<br>他们在等什么？</h3>
+      <div class="opts" id="opts1"></div>
+      <div id="fb1"></div>
+      <div class="navrow"><button class="btn" id="btnToP2" disabled>下一关</button></div>
+    </div>
+
+    <!-- 谜题二 -->
+    <div class="stage" data-stage="puzzle2">
+      <p class="eyebrow">谜题 · 第二关</p>
+      <h3 class="q">第一张专辑里，最后被推到最前面的那首歌——是哪一首？</h3>
+      <div class="poem">
+        <span>开头不是一句歌词，</span>
+        <span>是一个老人哄孩子睡时的调子。</span>
+        <span>天黑，要落雨——</span>
+        <span>孩子后来长大了，</span>
+        <span>爱上一个人，摔了一跤，</span>
+        <span>才听懂那句话讲的是怎么走路。</span>
+      </div>
+      <div class="opts" id="opts2"></div>
+      <div id="fb2"></div>
+      <div class="navrow"><button class="btn" id="btnToReveal" disabled>看它怎么长出来的</button></div>
+    </div>
+
+    <!-- 解锁 -->
+    <div class="stage" data-stage="reveal">
+      <p class="eyebrow">解锁 · 一首歌的故事</p>
+      <h3 class="q">《天黑黑》是怎么长出来的</h3>
+      <div class="prose">
+        <p>写它的人想起一个朋友：把家人的好当成理所当然，花很多力气去经营外面的关系，直到被最信任的朋友摆了一道，才想起回家。他把这个念头交出去，说，这个刚出道的女生应该唱一首关于「长大」的歌。</p>
+        <p>于是有了一个很别扭的结构——身体是流行歌，骨头是童谣。前面那段闽南语不是装饰，是整首歌的底座：<em>天黑黑，欲落雨</em>。一个孩子被哄睡，长大后才知道那不是摇篮曲，是走路的方法。</p>
+        <p>更意外的是发行前的那次改动。首波主打原本定的是《爱情证书》——一首更规矩、更安全的歌。发片前几天才换成《天黑黑》。让一个几乎没人听过的新人，用一首开头像童谣的歌去闯，当时不是一个稳妥的选择。</p>
+        <p>它成了。</p>
+      </div>
+
+      <div class="lyric">
+        <p>原来外婆的道理早就唱给我听，<br>下起雨，也要勇敢前进。</p>
+        <cite>——《天黑黑》</cite>
+        <small>全章只引用这一句，作为题眼</small>
+      </div>
+
+      <div class="facts">
+        <div><b>1978</b><span>生于新加坡</span></div>
+        <div><b>1998</b><span>一场试唱</span></div>
+        <div><b>06.09</b><span>首张专辑 · 2000</span></div>
+        <div><b>第一</b><span>台湾年度销量</span></div>
+        <div><b>2001</b><span>金曲奖最佳新人</span></div>
+      </div>
+
+      <div class="listen">
+        <a href="https://y.qq.com/n/ryqq/search?w=%E5%AD%99%E7%87%95%E5%A7%BF" target="_blank" rel="noopener noreferrer">去 QQ 音乐听</a>
+        <a href="https://music.163.com/#/search/m/?s=%E5%AD%99%E7%87%95%E5%A7%BF" target="_blank" rel="noopener noreferrer">去网易云音乐听</a>
+        <a href="https://open.spotify.com/search/%E5%AD%99%E7%87%95%E5%A7%BF" target="_blank" rel="noopener noreferrer">去 Spotify 听</a>
+      </div>
+
+      <div class="navrow"><button class="btn btn--red" data-go="done">合上这一章</button></div>
+    </div>
+
+    <!-- 完成 -->
+    <div class="stage" data-stage="done">
+      <div class="done">
+        <div class="rule-end"></div>
+        <p class="eyebrow">第一章 · 完成</p>
+        <h3>出发</h3>
+        <p>你翻过了五样东西，答对了两道题。<br>希望你记住的不是年份，是那间琴房里的雨声。</p>
+        <div class="next">
+          <strong>第二章 · 奔跑</strong>
+          <span>密集发片、被推着往前 —— 接下来那几年，她几乎没有停下来过。</span>
+        </div>
+        <button class="btn" id="btnBackMap">回到章节地图</button>
+        <p class="sitenote">本章叙述为原创文字。<br>歌词仅作线索与题眼引用一句，著作权归原作者及版权方所有。</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<noscript><div class="wrap"><p style="padding:40px 0;text-align:center">这个页面需要开着 JavaScript 才能玩。</p></div></noscript>
+
+<script>
+(function () {
+  'use strict';
+
+  var KEY = 'stefanie-soundmap-v1';
+  var st = { collected: [], p1: false, p2: false, done: false };
+
+  try {
+    var raw = localStorage.getItem(KEY);
+    if (raw) {
+      var o = JSON.parse(raw) || {};
+      if (Array.isArray(o.collected)) { st.collected = o.collected.slice(0, 12); }
+      st.p1 = !!o.p1;
+      st.p2 = !!o.p2;
+      st.done = !!o.done;
+    }
+  } catch (e) {}
+
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
+  }
+
+  var CLUES = [
+    { id: 'rain',  n: '①', name: '窗',     x: 71, y: 27, text: '雨从下午起就没停。后来她记得的不是紧张，是雨声。' },
+    { id: 'tape',  n: '②', name: '录音机', x: 23, y: 60, text: '一台老式卡带机。红灯亮着的时候，房间里没有人说话。' },
+    { id: 'keys',  n: '③', name: '琴键',   x: 47, y: 82, text: '手悬在琴键上方，还没落下。那一秒比整首歌都长。' },
+    { id: 'letter',n: '④', name: '一封信', x: 16, y: 71, text: '桌上压着一封信。它决定了后面两年：她先回学校，不是进录音室。' },
+    { id: 'date',  n: '⑤', name: '便签',   x: 86, y: 47, text: '一张便签，写着一个日期：2000.06.09。在那天之前，没人知道会发生什么。' }
+  ];
+
+  var P1 = [
+    { k: 'A', t: '等她写完自己的第一首歌', ok: false },
+    { k: 'B', t: '等她念完大学', ok: true },
+    { k: 'C', t: '等她嗓子定型', ok: false },
+    { k: 'D', t: '等她跟别家唱片公司解约', ok: false }
+  ];
+
+  var P2 = [
+    { k: 'A', t: '《爱情证书》', ok: false },
+    { k: 'B', t: '《天黑黑》', ok: true },
+    { k: 'C', t: '《超快感》', ok: false },
+    { k: 'D', t: '《我要的幸福》', ok: false }
+  ];
+
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  var barProg = $('#barProg');
+  var barTitle = $('#barTitle');
+  var btnBack = $('#btnBack');
+
+  var WEIGHT = { cover: 8, story: 22, explore: 42, puzzle1: 58, puzzle2: 74, reveal: 88, done: 100 };
+
+  function showScreen(id) {
+    $$('.screen').forEach(function (s) { s.classList.toggle('is-on', s.id === id); });
+    btnBack.hidden = (id !== 'scrChapter');
+    if (id === 'scrMap') { barTitle.textContent = '一路听下去'; barProg.style.width = '0%'; }
+    window.scrollTo(0, 0);
+  }
+
+  function showStage(name) {
+    $$('.stage').forEach(function (s) { s.classList.toggle('is-on', s.getAttribute('data-stage') === name); });
+    barProg.style.width = (WEIGHT[name] || 0) + '%';
+    barTitle.textContent = name === 'cover' ? '第一章 · 出发' : '第一章 · 出发';
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- 探索 ---------- */
+  function renderExplore() {
+    var scene = $('#scene');
+    var legend = $('#legend');
+    var old = $$('.dot', scene);
+    old.forEach(function (d) { d.remove(); });
+
+    CLUES.forEach(function (c) {
+      var b = document.createElement('button');
+      b.className = 'dot' + (st.collected.indexOf(c.id) > -1 ? ' is-done' : '');
+      b.style.left = c.x + '%';
+      b.style.top = c.y + '%';
+      b.textContent = c.n;
+      b.setAttribute('aria-label', c.n + ' ' + c.name);
+      b.setAttribute('data-clue', c.id);
+      scene.appendChild(b);
+    });
+
+    legend.innerHTML = '';
+    CLUES.forEach(function (c) {
+      var li = document.createElement('li');
+      if (st.collected.indexOf(c.id) > -1) { li.className = 'is-on'; }
+      li.innerHTML = '<b>' + c.n + '</b><span>' + c.name + '</span>';
+      legend.appendChild(li);
+    });
+
+    $('#btnToP1').disabled = st.collected.length < CLUES.length;
+  }
+
+  function pickClue(id) {
+    var c = null;
+    for (var i = 0; i < CLUES.length; i++) { if (CLUES[i].id === id) { c = CLUES[i]; } }
+    if (!c) { return; }
+    if (st.collected.indexOf(id) < 0) { st.collected.push(id); save(); }
+
+    $$('.dot').forEach(function (d) {
+      d.classList.toggle('is-done', st.collected.indexOf(d.getAttribute('data-clue')) > -1);
+    });
+    $$('#legend li').forEach(function (li, i) {
+      li.classList.toggle('is-on', st.collected.indexOf(CLUES[i].id) > -1);
+    });
+
+    var box = $('#noteBox');
+    box.innerHTML = '<div class="note"><h4>' + c.n + ' ' + c.name +
+      '<span>' + st.collected.length + ' / ' + CLUES.length + '</span></h4><p>' + c.text + '</p></div>';
+
+    var toP1 = $('#btnToP1');
+    toP1.disabled = st.collected.length < CLUES.length;
+    if (!toP1.disabled) { toP1.textContent = '都看过了 · 继续'; }
+  }
+
+  /* ---------- 谜题 ---------- */
+  function mountOpts(container, list, onRight, onWrong) {
+    container.innerHTML = '';
+    list.forEach(function (o) {
+      var b = document.createElement('button');
+      b.className = 'opt';
+      b.innerHTML = '<span class="k">' + o.k + '</span><span>' + o.t + '</span>';
+      b.addEventListener('click', function () {
+        if (o.ok) {
+          b.classList.add('is-right');
+          $$('.opt', container).forEach(function (x) { x.disabled = true; });
+          onRight();
+        } else {
+          b.classList.add('is-wrong');
+          b.disabled = true;
+          onWrong();
+        }
+      });
+      container.appendChild(b);
+    });
+  }
+
+  mountOpts($('#opts1'), P1, function () {
+    st.p1 = true; save();
+    $('#fb1').className = 'fb is-ok';
+    $('#fb1').innerHTML = '对。她父亲的意思是：书先念完。<br>公司真的等了两年——这是这一章里最不像娱乐圈的一段。';
+    $('#btnToP2').disabled = false;
+  }, function () {
+    $('#fb1').className = 'fb is-no';
+    $('#fb1').innerHTML = '不是这个。提示：这件事跟音乐无关，是一句很家常的话。';
+  });
+
+  mountOpts($('#opts2'), P2, function () {
+    st.p2 = true; save();
+    $('#fb2').className = 'fb is-ok';
+    $('#fb2').innerHTML = '是《天黑黑》。<br>但它一开始并不是第一首——这里还有一段不太被提起的改动。';
+    $('#btnToReveal').disabled = false;
+  }, function () {
+    $('#fb2').className = 'fb is-no';
+    $('#fb2').innerHTML = '不是这首。提示：它开头的那个调子，比这首歌本身老得多。';
+  });
+
+  /* ---------- 导航 ---------- */
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-go]');
+    if (!t) { return; }
+    var go = t.getAttribute('data-go');
+    if (go === 'explore') { renderExplore(); }
+    if (go === 'done') { st.done = true; save(); }
+    showStage(go);
+  });
+
+  $('#scene').addEventListener('click', function (e) {
+    var d = e.target.closest('.dot');
+    if (d) { pickClue(d.getAttribute('data-clue')); }
+  });
+
+  $('#btnToP1').addEventListener('click', function () { showStage('puzzle1'); });
+  $('#btnToP2').addEventListener('click', function () { showStage('puzzle2'); });
+  $('#btnToReveal').addEventListener('click', function () { showStage('reveal'); });
+  $('#btnBackMap').addEventListener('click', function () { refreshMap(); showScreen('scrMap'); });
+  btnBack.addEventListener('click', function () { refreshMap(); showScreen('scrMap'); });
+
+  $('#card1').addEventListener('click', function () {
+    showScreen('scrChapter');
+    showStage('cover');
+  });
+
+  $('#btnReset').addEventListener('click', function () {
+    if (!window.confirm('清除本章进度？')) { return; }
+    st = { collected: [], p1: false, p2: false, done: false };
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    refreshMap();
+    showScreen('scrMap');
+  });
+
+  function refreshMap() {
+    var s1 = $('#state1');
+    s1.textContent = st.done ? '已完成 · 重玩' : '可进入';
+  }
+
+  /* ---------- 初始化 ---------- */
+  refreshMap();
+  renderExplore();
+
+  if (st.p1) {
+    $('#btnToP2').disabled = false;
+    $$('.opt', $('#opts1')).forEach(function (x) { x.disabled = true; });
+    $('#opts1').children[1].classList.add('is-right');
+  }
+  if (st.p2) {
+    $('#btnToReveal').disabled = false;
+    $$('.opt', $('#opts2')).forEach(function (x) { x.disabled = true; });
+    $('#opts2').children[1].classList.add('is-right');
+  }
+})();
+</script>
+</body>
+</html>
